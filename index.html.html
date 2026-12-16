@@ -1,0 +1,2267 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Козацькі шляхи Буджаку: історія, освоєння та спадщина — Проєкт МАН</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e6eff2;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Route reliability semantic tokens */
+      --level-a: #2b6e52;
+      --level-a-bg: #e7f2ec;
+      --level-b: #d99000;
+      --level-b-text: #785008;
+      --level-b-bg: #fcf3d9;
+      --level-c: #b84a39;
+      --level-c-text: #943021;
+      --level-c-bg: #fae9e6;
+      --caution-stroke: #6e7075;
+      --caution-bg: #eceae3;
+
+      /* Map surface tokens */
+      --map-ocean: #dce6ec;
+      --map-grid-line: rgba(31, 78, 95, 0.09);
+      --map-land-ua: #f7f4ec;
+      --map-land-neighbor: #ebe7dc;
+      --map-border: #b3ada0;
+      --map-water-stroke: #7fa2b4;
+      --map-shadow: 0 2px 10px rgba(23, 24, 26, 0.08);
+      --map-marker-ring: rgba(23, 24, 26, 0.16);
+      --focus-ring-halo: rgba(31, 78, 95, 0.2);
+
+      /* Fonts (Cyrillic-complete editorial stack) */
+      --font-headline: 'Source Serif 4', Georgia, serif;
+      --font-body: 'IBM Plex Sans', -apple-system, sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.04em;
+
+      /* Shared tokens */
+      --positive: #2b6e52;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.125rem, 1.35rem + 2.8vw, 3.5rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.35vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.4vw, 1.3125rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Briefing Dossier Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      letter-spacing: 0.02em;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.08;
+      max-width: 24ch;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.15;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+    }
+    p:last-child { margin-bottom: 0; }
+    .prose { max-width: 66ch; }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.5;
+      color: var(--secondary);
+      max-width: 68ch;
+      margin-top: var(--space-md);
+    }
+    .author-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      margin-top: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-top: var(--card-border);
+      border-bottom: var(--card-border);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .author-strip strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    /* Quick Jump Navigation */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.4rem 0.85rem;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    /* Figure Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .figure-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .figure-card .caption {
+      font-size: 0.875rem;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+    }
+
+    /* Editorial Columns & Callouts */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-box h3 {
+      margin-bottom: var(--space-sm);
+      color: var(--on-surface);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr.is-highlighted {
+      background: var(--level-b-bg);
+    }
+
+    /* Interactive Map Workbench */
+    .map-controls-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container);
+    }
+    .btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+
+    /* Level Filter Toggles */
+    .level-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.4rem 0.8rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .level-toggle:hover { background: var(--surface-container); }
+    .level-toggle[aria-pressed="false"] {
+      opacity: 0.52;
+      background: var(--background);
+    }
+    .swatch-line {
+      display: inline-block;
+      width: 24px;
+      height: 0;
+      border-top-width: 3px;
+      flex-shrink: 0;
+    }
+    .swatch-a { border-top-style: solid; border-top-color: var(--level-a); }
+    .swatch-b { border-top-style: dashed; border-top-color: var(--level-b); }
+    .swatch-c { border-top-style: dotted; border-top-color: var(--level-c); }
+    .swatch-m { border-top-style: dashed; border-top-color: var(--caution-stroke); }
+
+    /* Location Quick Pills */
+    .location-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+    }
+    .loc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .loc-pill:hover { background: var(--surface-container); }
+    .loc-pill.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .loc-pill.is-active .loc-pill-num {
+      color: var(--primary-container);
+    }
+    .loc-pill-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.75rem;
+      color: var(--secondary);
+    }
+
+    /* Map + Inspector Split */
+    .map-workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .map-frame {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    #budzhak-map {
+      width: 100%;
+      height: 540px;
+      min-height: 540px;
+      background-color: var(--map-ocean);
+      background-image:
+        linear-gradient(var(--map-grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--map-grid-line) 1px, transparent 1px);
+      background-size: 48px 48px;
+      z-index: 1;
+    }
+    .leaflet-container {
+      background-color: var(--map-ocean);
+      font-family: var(--font-body);
+    }
+    .map-caption-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-top: var(--card-border);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Custom Leaflet DivIcons */
+    .map-pin {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 2px solid var(--secondary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.75rem;
+      box-shadow: var(--map-shadow);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .map-pin.is-selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+      transform: scale(1.16);
+    }
+    .map-pin-context {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+      height: 14px;
+      background: var(--surface-container-low);
+      border: 2px solid var(--on-surface-variant);
+      transform: rotate(45deg);
+    }
+    .map-label-tooltip {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: var(--badge-radius);
+      box-shadow: var(--map-shadow);
+    }
+    .map-geo-label {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+    .map-geo-label.is-water {
+      color: var(--secondary);
+      font-style: italic;
+      opacity: 0.82;
+    }
+
+    /* Inspector Panel */
+    .inspector-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .inspector-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.18rem 0.5rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .tag-stone {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .tag-a { background: var(--level-a-bg); color: var(--level-a); }
+    .tag-b { background: var(--level-b-bg); color: var(--level-b-text); }
+    .tag-c { background: var(--level-c-bg); color: var(--level-c-text); }
+    .tag-m { background: var(--caution-bg); color: var(--caution-stroke); }
+
+    .inspector-facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-top: var(--card-border);
+      border-bottom: var(--card-border);
+    }
+    .fact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .fact-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+    .fact-val {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .inspector-routes {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .route-link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.84rem;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .route-link-btn:hover { background: var(--surface-container); }
+    .route-link-btn.is-active-route {
+      background: var(--secondary-soft);
+      border-color: var(--secondary);
+    }
+    .inspector-nav {
+      display: flex;
+      gap: var(--space-sm);
+      justify-content: space-between;
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+    }
+
+    /* Location Catalog Cards */
+    .location-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .location-card.is-selected-card {
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 2px var(--focus-ring-halo);
+    }
+    .location-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+    }
+    .location-subtitle {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--secondary);
+      margin-top: 2px;
+    }
+    .location-card-footer {
+      margin-top: auto;
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Level Rubric Cards */
+    .rubric-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+    .rubric-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .rubric-card.level-a { border-top: 4px solid var(--level-a); }
+    .rubric-card.level-b { border-top: 4px solid var(--level-b); }
+    .rubric-card.level-c { border-top: 4px solid var(--level-c); }
+
+    /* Chart Container */
+    .chart-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .chart-wrap {
+      position: relative;
+      height: 300px;
+      min-height: 300px;
+      margin-top: var(--space-md);
+    }
+    .chart-source {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+    }
+
+    /* Timeline list */
+    .milestone-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .milestone-item {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: var(--card-border);
+      align-items: baseline;
+    }
+    .milestone-item:last-child { border-bottom: none; }
+    .milestone-year {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Museum Artifact Cards */
+    .museum-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .museum-era-xix { background: var(--secondary-soft); color: var(--secondary); }
+    .museum-era-xx { background: var(--level-b-bg); color: var(--level-b-text); }
+
+    /* Collapsible Method Note */
+    details.method-details {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.method-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--secondary);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      list-style: none;
+    }
+    details.method-details summary::-webkit-details-marker { display: none; }
+    details.method-details[open] summary {
+      margin-bottom: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    @media (max-width: 960px) {
+      .map-workbench,
+      .split-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      #budzhak-map {
+        height: 440px;
+        min-height: 440px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .inspector-facts {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .milestone-item {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-xs);
+      }
+      #budzhak-map {
+        height: 380px;
+        min-height: 380px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- OPENING DOSSIER MASTHEAD -->
+    <header class="reveal-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">ДОСЬЄ МАН · ІСТОРИЧНЕ КРАЄЗНАВСТВО</span>
+        <span class="dossier-meta">БУДЖАЦЬКИЙ СТЕП · КІНЕЦЬ XVIII — XIX СТ. · ДЖЕРЕЛОЗНАВЧА РЕКОНСТРУКЦІЯ</span>
+      </div>
+      <h1>Козацькі шляхи Буджаку: історія, освоєння та спадщина</h1>
+      <p class="standfirst">
+        Картографічне та джерелознавче дослідження розселення українського козацтва в Дністровсько-Дунайському межиріччі: козацькі поселення Буджаку сформували не єдину уявну дорогу, а багатовекторну мережу переходів, станичної служби, освіти й історичної пам’яті.
+      </p>
+      <div class="author-strip">
+        <span><strong>Автор проєкту МАН:</strong> Карпенко Олександр Миколайович, учень 11 класу Надеждівського ліцею (Арцизька міська рада, Болградський р-н, Одеська обл.)</span>
+        <span><strong>Науковий керівник:</strong> Карпенко Олена Савівна, учитель історії</span>
+        <span><strong>Хронологія:</strong> 1775–1869 рр.</span>
+      </div>
+
+      <nav class="quick-nav" aria-label="Навігація розділами">
+        <a class="nav-link" href="#context">01 · Історичний контекст</a>
+        <a class="nav-link" href="#interactive-map">02 · Інтерактивна карта</a>
+        <a class="nav-link" href="#locations-catalog">03 · Сім локацій</a>
+        <a class="nav-link" href="#reliability-system">04 · Рівні достовірності (А, Б, В)</a>
+        <a class="nav-link" href="#education">05 · Освітні осередки</a>
+        <a class="nav-link" href="#sacral-necropolis">06 · Некрополістика й храми</a>
+        <a class="nav-link" href="#museum">07 · Музей «Козацька Бессарабія»</a>
+      </nav>
+
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <div class="figure-card-head">
+            <span class="index-num">01</span>
+            <span class="dossier-meta">ГЕОГРАФІЯ</span>
+          </div>
+          <div class="value">7 локацій</div>
+          <div class="caption">Опорні центри розселення, військової служби, освіти та некрополістики Буджаку й Одеси.</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-card-head">
+            <span class="index-num">02</span>
+            <span class="dossier-meta">ФОРМУВАННЯ</span>
+          </div>
+          <div class="value">1807 / 1828</div>
+          <div class="caption">Роки створення Усть-Дунайського Буджацького та Дунайського козацьких військ.</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-card-head">
+            <span class="index-num">03</span>
+            <span class="dossier-meta">ВЕРИФІКАЦІЯ</span>
+          </div>
+          <div class="value">3 рівні (А–В)</div>
+          <div class="caption">Шкала джерельної доведеності маршрутів, що відокремлює факти від приписів і гіпотез.</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-card-head">
+            <span class="index-num">04</span>
+            <span class="dossier-meta">КУЛЬТУРНА ПАМ’ЯТЬ</span>
+          </div>
+          <div class="value">1835–2024</div>
+          <div class="caption">Від відкриття першої станичної школи в Акмангіті до музею «Козацька Бессарабія» в Михайлівці.</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: HISTORICAL CONTEXT -->
+    <section id="context" class="reveal-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">РОЗДІЛ 01</span>
+        <span class="dossier-meta">ПЕРЕДУМОВИ, ВІЙСЬКОВІ ФОРМУВАННЯ ТА ГОСПОДАРСТВО</span>
+      </div>
+      <h2>Буджацький степ як історичний фронтир: від походів до станиць</h2>
+      <div class="split-grid" style="margin-top: var(--space-lg);">
+        <div class="prose">
+          <p>
+            Буджак — історико-географічний регіон Південної Бессарабії між пониззями Дністра, Дунаю та Чорним морем. Дослідження його козацького минулого вимагає чіткого розмежування між <strong>військовими походами</strong>, <strong>тимчасовим перебуванням загонів</strong> та <strong>формуванням постійних поселень</strong>. Як показують праці Тараса Чухліба, навіть добре задокументований зимовий похід козаків Стефана Куницького 1683–1684 рр. у напрямку Білгорода, Ізмаїла та Кілії (у межах протистояння Речі Посполитої та Османської імперії) не дає підстав автоматично виводити походження станиць XIX ст. із кампаній XVII ст.
+          </p>
+          <p>
+            За дослідженнями Олександра Середи, у XV–XVIII ст. край мав сформовану османсько-татарську адміністративну мережу з осередками в Аккермані, Кілії та Ізмаїлі, де поряд із ногайськими ордами жили християнські громади. Якісно новий етап розпочався після <strong>ліквідації Запорозької Січі у 1775 р.</strong>: частина запорожців відійшла під владу Османської імперії поблизу Очакова, а згодом — у пониззя Дністра та Дунаю. При цьому Задунайська Січ (зокрема Верхній Дунавець на території сучасної Румунії) становила важливий контекст, проте не була тотожною поселенням самого Буджаку.
+          </p>
+          <p>
+            Для самих переселенців перехід на російський бік під час війн 1806–1812 та 1828–1829 рр. означав спробу легалізувати статус, уникнути кріпосної залежності та отримати землю, тоді як імперська адміністрація прагнула залучити боєздатних знавців прикордоння. У 1812–1820-х рр. громади самоорганізовувалися за участі козацької старшини — зокрема Романа Согутчевського та Гаврила Вареника, що засвідчують документи Державного архіву Одеської області в публікаціях А. Ложешник.
+          </p>
+        </div>
+
+        <div class="aside-box">
+          <h3>Порівняння козацьких формувань Буджаку</h3>
+          <div class="table-wrap" style="margin-top: var(--space-sm);">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ознака</th>
+                  <th>Усть-Дунайське Буджацьке військо</th>
+                  <th>Дунайське (з 1856 р. Новоросійське)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Час існування</strong></td>
+                  <td>Грудень 1806 / 20.02.1807 — 20.07.1807 рр.</td>
+                  <td>Червень 1828 — 1868/1869 рр.</td>
+                </tr>
+                <tr>
+                  <td><strong>Ініціатори та склад</strong></td>
+                  <td>Добровольці: задунайці, чорноморці, селяни-втікачі, жителі Бессарабії й Молдови.</td>
+                  <td>М. Воронцов і полк. С. Чолобітчиков; колишні усть-дунайці, задунайці, пізніше — відставні військові (без загону Й. Гладкого).</td>
+                </tr>
+                <tr>
+                  <td><strong>Устрій та служба</strong></td>
+                  <td>Розвідка, охорона комунікацій у війні 1806–1812 рр.</td>
+                  <td>Два кінні полки за Положенням від 13.12.1844 р.; оборона Одеси 1854 р. (полонення фрегата «Тигр»).</td>
+                </tr>
+                <tr>
+                  <td><strong>Причина завершення</strong></td>
+                  <td>Поширення селянських утеч загрожувало становому ладу імперії; частину козаків переселили на Кубань.</td>
+                  <td>Після Паризького миру 1856 р. перейменоване на Новоросійське; ліквідоване 1868–1869 рр. з переведенням у селян-власників.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top: var(--space-md); font-size: 0.9rem; color: var(--on-surface-variant);">
+            <strong>Економічна суперечність станиць:</strong> поєднання землеробства (пшениця, ячмінь) і скотарства (воли, вівці, стройові коні) у посушливому степу ускладнювалося військовими відлучками господарів і земельними суперечками — як-от справа 1829–1835 рр. щодо оренди угідь Акмангіта й хутора Михайлівка (А. Ложешник).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE VECTOR MAP WORKBENCH -->
+    <section id="interactive-map" class="reveal-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">РОЗДІЛ 02 · ІНТЕРАКТИВНА КАРТА</span>
+        <span class="dossier-meta">ВЕКТОРНА КАРТОГРАФІЯ РОЗСЕЛЕННЯ ТА ШЛЯХІВ · 1818–1868</span>
+      </div>
+      <h2>Козацькі шляхи Буджаку: карта осередків і маршрутів</h2>
+      <p class="prose" style="margin-top: var(--space-xs); margin-bottom: var(--space-md);">
+        Обирайте хронологічний етап, вмикайте або вимикайте рівні джерельної достовірності маршрутів і натискайте на позначки на карті або кнопки локацій, щоб простежити походження кожного осередку без змішування доведених фактів із припущеннями.
+      </p>
+
+      <div class="map-controls-card">
+        <div class="controls-row">
+          <div class="control-group">
+            <span class="control-label">Хронологічний етап</span>
+            <div class="btn-row" role="group" aria-label="Фільтр етапів">
+              <button type="button" class="btn is-active" id="stage-all" onclick="setStageFilter('all', this)">Усі етапи</button>
+              <button type="button" class="btn" id="stage-early" onclick="setStageFilter('early', this)">1775–1812 · Витоки</button>
+              <button type="button" class="btn" id="stage-settlement" onclick="setStageFilter('settlement', this)">1818–1827 · Заселення</button>
+              <button type="button" class="btn" id="stage-host" onclick="setStageFilter('host', this)">1828–1869 · Військо</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Масштаб карти</span>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary" onclick="focusBudzhak()">Фокус: Буджак</button>
+              <button type="button" class="btn btn-secondary" onclick="focusFullExtent()">Весь ареал (з Кишиневом)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <div class="control-group">
+            <span class="control-label">Рівні достовірності маршрутів (увімкнути / сховати)</span>
+            <div class="btn-row">
+              <button type="button" class="level-toggle" id="toggle-A" aria-pressed="true" onclick="toggleLevel('A', this)">
+                <span class="swatch-line swatch-a" aria-hidden="true"></span>
+                <span>Рівень А · Підтверджений перехід</span>
+              </button>
+              <button type="button" class="level-toggle" id="toggle-B" aria-pressed="true" onclick="toggleLevel('B', this)">
+                <span class="swatch-line swatch-b" aria-hidden="true"></span>
+                <span>Рівень Б · Відомі пункти без деталей</span>
+              </button>
+              <button type="button" class="level-toggle" id="toggle-V" aria-pressed="true" onclick="toggleLevel('V', this)">
+                <span class="swatch-line swatch-c" aria-hidden="true"></span>
+                <span>Рівень В · Приписи та зв’язки</span>
+              </button>
+              <button type="button" class="level-toggle" id="toggle-M" aria-pressed="false" onclick="toggleLevel('M', this)">
+                <span class="swatch-line swatch-m" aria-hidden="true"></span>
+                <span>Спростовані гіпотези</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">Сім основних локацій дослідження</span>
+          <div class="location-pills" id="location-pills"></div>
+        </div>
+      </div>
+
+      <div class="map-workbench">
+        <div class="map-frame">
+          <div id="budzhak-map" role="region" aria-label="Інтерактивна карта козацького розселення Буджаку"></div>
+          <div class="map-caption-bar">
+            <span>Схематичні напрямки позначають задокументовані вектори переміщення, а не буквальну трасу дороги.</span>
+            <span>Картографічна основа: схематична гідрографія Буджаку (реальні координати)</span>
+          </div>
+        </div>
+
+        <aside class="inspector-panel" id="location-inspector" aria-live="polite">
+          <!-- Populated dynamically by JS -->
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 3: DETAILED 7 LOCATIONS CATALOG -->
+    <section id="locations-catalog" class="reveal-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">РОЗДІЛ 03 · ОПОРНІ НАСЕЛЕНІ ПУНКТИ</span>
+        <span class="dossier-meta">СІМ КЛЮЧОВИХ ЛОКАЦІЙ КОЗАЦЬКОГО БУДЖАКУ ТА ПРИЧОРНОМОР’Я</span>
+      </div>
+      <h2>Детальний опис 7 основних локацій дослідження</h2>
+      <p class="prose" style="margin-top: var(--space-xs); margin-bottom: var(--space-lg);">
+        Кожне поселення та географічний об’єкт розкриває окремий механізм формування козацької присутності: від вихідного адміністративного центру й безпосереднього поселення задунайців до інкорпорації відставних військових, некрополістики та військової освіти.
+      </p>
+      <div class="card-grid" id="locations-grid"></div>
+    </section>
+
+    <!-- SECTION 4: ROUTE RELIABILITY SYSTEM & HISTORICAL MAPS -->
+    <section id="reliability-system" class="reveal-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">РОЗДІЛ 04 · МЕТОДОЛОГІЯ РЕКОНСТРУКЦІЇ</span>
+        <span class="dossier-meta">ТРЬОХРІВНЕВА СИСТЕМА ДОСТОВІРНОСТІ ТА ДАВНІ КАРТИ</span>
+      </div>
+      <h2>Трьохрівнева система достовірності маршрутів (Рівні А, Б, В)</h2>
+      <p class="prose" style="margin-top: var(--space-xs); margin-bottom: var(--space-lg);">
+        У роботі розрізняються здійснений перехід, адміністративний дозвіл на рух та функціональний зв’язок між поселеннями. Навіть найвищий рівень А без подорожнього реєстру не дає підстав проводити точну дорогу крізь степ.
+      </p>
+
+      <div class="rubric-grid">
+        <div class="rubric-card level-a">
+          <div class="figure-card-head">
+            <span class="tag-chip tag-a">РІВЕНЬ А · СУЦІЛЬНА ЛІНІЯ</span>
+            <span class="swatch-line swatch-a" aria-hidden="true"></span>
+          </div>
+          <h3>Підтверджений перехід</h3>
+          <p>
+            Письмове джерело прямо повідомляє про фізичне переселення конкретної групи між визначеними вихідним і кінцевим пунктами у встановлений час (наприклад, перехід з Акмангіта до Старокозачого 1827 р. та з Одеси до Михайлівки 1824 р.).
+          </p>
+        </div>
+        <div class="rubric-card level-b">
+          <div class="figure-card-head">
+            <span class="tag-chip tag-b">РІВЕНЬ Б · ШТРИХОВА ЛІНІЯ</span>
+            <span class="swatch-line swatch-b" aria-hidden="true"></span>
+          </div>
+          <h3>Відомі пункти без деталей</h3>
+          <p>
+            Джерела фіксують регіон чи середовище походження та місце оселення (наприклад, вихід із задунайського середовища до Дракулів 1818 р. та Акмангіта 1820 р.), однак точна переправа через Дунай і проміжні зупинки залишаються невідомими.
+          </p>
+        </div>
+        <div class="rubric-card level-c">
+          <div class="figure-card-head">
+            <span class="tag-chip tag-c">РІВЕНЬ В · ПУНКТИРНА ЛІНІЯ</span>
+            <span class="swatch-line swatch-c" aria-hidden="true"></span>
+          </div>
+          <h3>Адміністративні приписи та зв’язки</h3>
+          <p>
+            Урядовий припис про дозвіл чи маршрут прямування (зокрема наказ від 29 січня 1827 р. через Кишинів на Акмангіт), який не є звітом про фактичне виконання, а також функціонально ймовірні освітні й торгові зв’язки.
+          </p>
+        </div>
+      </div>
+
+      <div class="controls-row" style="margin-bottom: var(--space-sm);">
+        <h3 style="margin: 0;">Матриця верифікованих напрямків та критичних застережень</h3>
+        <div class="btn-row" role="group" aria-label="Фільтр таблиці маршрутів">
+          <button type="button" class="btn is-active" onclick="filterRouteTable('all', this)">Усі записи</button>
+          <button type="button" class="btn" onclick="filterRouteTable('A', this)">Рівень А</button>
+          <button type="button" class="btn" onclick="filterRouteTable('B', this)">Рівень Б</button>
+          <button type="button" class="btn" onclick="filterRouteTable('V', this)">Рівень В</button>
+          <button type="button" class="btn" onclick="filterRouteTable('M', this)">Застереження</button>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom: var(--space-xl);">
+        <table>
+          <thead>
+            <tr>
+              <th>Код</th>
+              <th>Напрямок / зв’язок</th>
+              <th>Датування</th>
+              <th>Рівень</th>
+              <th>Джерельна аргументація та обмеження</th>
+              <th>Дія</th>
+            </tr>
+          </thead>
+          <tbody id="route-table-body"></tbody>
+        </table>
+      </div>
+
+      <div class="split-grid">
+        <div class="figure-card">
+          <div class="figure-card-head">
+            <span class="index-num">КАРТА I · 1817 РІК</span>
+            <span class="dossier-meta">DAVID RUMSEY № 14255.124</span>
+          </div>
+          <h3>Бартоломео Борґі «La Moldavia e la Bessarabia» (Флоренція, 1817)</h3>
+          <p style="margin-top: var(--space-xs);">
+            Карта відображає політичні межі, гідрографію, рельєф і загальні шляхи сполучення раннього післябухарестського етапу. Вона цінна для розуміння просторового тла Буджаку перед появою більшості козацьких станиць, однак хронологічно передує заснуванню Акмангіта (1820), Михайлівки (1824) та Старокозачого (1827), тому не може підтверджувати їх на момент виникнення.
+          </p>
+        </div>
+        <div class="figure-card">
+          <div class="figure-card-head">
+            <span class="index-num">КАРТА II · 1829 РІК</span>
+            <span class="dossier-meta">МАСШТАБ ~1:1 008 000</span>
+          </div>
+          <h3>Василь П’ядешев «Генеральна карта Бессарабської області» (примірник 1829 р.)</h3>
+          <p style="margin-top: var(--space-xs);">
+            Видання Військово-топографічного депо (відмінне від редакції 1821 р.) містить дороги, поштові тракти, станції та відстані у верстах. Масштаб 1:1 008 000 дає змогу перевіряти регіональну географію сполучень між повітовими центрами й портами, проте не забезпечує деталізації, достатньої для відновлення локальних польових доріг між станицями.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: EDUCATIONAL CENTERS -->
+    <section id="education" class="reveal-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">РОЗДІЛ 05 · ОСВІТА Й УПРАВЛІННЯ</span>
+        <span class="dossier-meta">СТАНОВІ ШКОЛИ, ФЕЛЬДШЕРСЬКА ПІДГОТОВКА ТА ВІЙСЬКОВЕ УЧИЛИЩЕ · 1835–1866</span>
+      </div>
+      <h2>Освітні осередки козацьких станиць: злет, скорочення та інституціалізація</h2>
+
+      <div class="split-grid" style="margin-top: var(--space-lg);">
+        <div class="chart-card">
+          <h3>Динаміка освітньої мережі Дунайського / Новоросійського війська</h3>
+          <p style="font-size: 0.9rem; color: var(--on-surface-variant); margin-top: 4px;">
+            Кількість діючих навчальних закладів війська за ключовими етапами (1835–1866 рр.)
+          </p>
+          <div class="chart-wrap">
+            <canvas id="education-chart"></canvas>
+          </div>
+          <div class="chart-source">
+            Джерело: узагальнено за дослідженнями О. Бачинської та С. Ковальського (1998, 2026).
+          </div>
+        </div>
+
+        <div class="prose">
+          <ul class="milestone-list">
+            <li class="milestone-item">
+              <span class="milestone-year">1835</span>
+              <div>
+                <strong>Перша школа в Акмангіті.</strong> Вивчали читання, письмо, початкову арифметику, російську мову, Закон Божий та основи майбутньої військової служби.
+              </div>
+            </li>
+            <li class="milestone-item">
+              <span class="milestone-year">1837</span>
+              <div>
+                <strong>Фельдшерська підготовка в Києві.</strong> Наказний отаман Станіслав Василевський направив 5 найкращих учнів Акмангітської школи (віком 15–17 років) на чотирирічне навчання до Київського військового шпиталю.
+              </div>
+            </li>
+            <li class="milestone-item">
+              <span class="milestone-year">1838–1845</span>
+              <div>
+                <strong>Розширення мережі до 8 станиць.</strong> Після Волонтирівки (1838) та Старокозачого школи діяли також у Михайлівці, Новотроїцькому, Миколаївці та Фараонівці; згодом через фінансовий тягар громад збереглися лише заклади в Акмангіті, Старокозачому та Волонтирівці.
+              </div>
+            </li>
+            <li class="milestone-item">
+              <span class="milestone-year">1861–1863</span>
+              <div>
+                <strong>Реформа Івана Гангардта в Аккермані.</strong> Відкрито трикласне військове училище та 4 парафіяльні школи. Інспекція Постельса 1863 р. відзначила багату бібліотеку, токарні й теслярні верстати, палітурне обладнання, гімнастику та фехтування.
+              </div>
+            </li>
+            <li class="milestone-item">
+              <span class="milestone-year">1864–1866</span>
+              <div>
+                <strong>Перенесення до Миколаївки-Новоросійської.</strong> В адміністративному центрі Новоросійського війська навчалося 34 учні; викладали П. Гапонов (керівник, російська мова, історія, малювання), М. Марченко (математика), Г. Победа (географія, чистописання) та священник В. Завойчинський.
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="aside-box" style="margin-top: var(--space-lg);">
+        <strong>Подвійний характер станичної освіти:</strong> розвиток шкіл відкривав доступ до грамотності, медицини й ремесел поза межами домашнього господарства, водночас навчальні програми інтегрували дітей у загальноімперську військово-станову систему і не були формою відтворення запорозького самоврядування чи україномовного шкільництва.
+      </div>
+    </section>
+
+    <!-- SECTION 6: SACRAL ARCHITECTURE, NECROPOLIS & FOLK TRADITIONS -->
+    <section id="sacral-necropolis" class="reveal-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">РОЗДІЛ 06 · МАТЕРІАЛЬНІ ПАМ’ЯТКИ ТА ПАМ’ЯТЬ</span>
+        <span class="dossier-meta">САКРАЛЬНА АРХІТЕКТУРА, НЕКРОПОЛІСТИКА ТА ОБРЯДОВІСТЬ</span>
+      </div>
+      <h2>Сакральна архітектура, пам’ятки некрополістики та родинна традиція</h2>
+
+      <div class="card-grid" style="margin-top: var(--space-lg);">
+        <article class="figure-card">
+          <div class="figure-card-head">
+            <span class="index-num">САКРАЛЬНА АРХІТЕКТУРА</span>
+            <span class="tag-chip tag-stone">МИКОЛАЇВКА-НОВОРОСІЙСЬКА</span>
+          </div>
+          <h3>Храм Святого Миколая Чудотворця</h3>
+          <p style="margin-top: var(--space-xs);">
+            Головний духовний осередок Дунайського, а згодом Новоросійського козацького війська. Розташування храму поруч з адміністративними установами Військового правління підкреслювало тісний зв’язок церковного життя, станичних обрядів і військової служби.
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <div class="figure-card-head">
+            <span class="index-num">САКРАЛЬНА АРХІТЕКТУРА</span>
+            <span class="tag-chip tag-stone">С. МИХАЙЛІВКА · 1860–1863</span>
+          </div>
+          <h3>Храм Архистратига Михаїла</h3>
+          <p style="margin-top: var(--space-xs);">
+            Мурована церква, споруджена у 1860–1863 рр. (за краєзнавчим описом Романа Маленкова). У 1962 р. храм закрили, а в 1989 р. богослужіння відновили. Споруда засвідчує спадковість парафіяльного життя громади, тоді як усні перекази про давніші дерев’яні церкви потребують архівної перевірки.
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <div class="figure-card-head">
+            <span class="index-num">НЕКРОПОЛІСТИКА</span>
+            <span class="tag-chip tag-stone">ОЗЕРО САСИК · С. ГЛИБОКЕ</span>
+          </div>
+          <h3>Старовинне кладовище та кам’яні хрести</h3>
+          <p style="margin-top: var(--space-xs);">
+            На березі озера Сасик поблизу с. Глибоке збереглися кам’яні надгробні хрести. Їхня форма, різьблена орнаментика, символіка та епітафії (імена, дати, військові чини) доповнюють письмові джерела. Проте атрибуція конкретних поховань як козацьких можлива лише після звірки датування, написів та історії заселення округи.
+          </p>
+        </article>
+      </div>
+
+      <div class="aside-box" style="margin-top: var(--space-lg);">
+        <h3>Традиційні рушники та родинні перекази: межі джерельного знання</h3>
+        <p style="margin-top: var(--space-xs);">
+          Як доводять етнографічні дослідження В’ячеслава Кушніра на матеріалі українських сіл Нижнього Подунав’я (зокрема с. Шевченкове), рушники поєднували успадковані прийоми вишивки з місцевими новаціями й використовувалися для обрамлення ікон та у весільному обряді. Поряд із сімейними переказами (проаналізованими М. Апонюк), такі речі свідчать про передавання культурної пам’яті переселенців, але стають джерелом історії конкретного козацького роду лише тоді, коли відомі їхні власники та час побутування.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 7: MUSEUM KOZATSKA BESSARABIYA -->
+    <section id="museum" class="reveal-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">РОЗДІЛ 07 · ПОЛЬОВЕ ДОСЛІДЖЕННЯ</span>
+        <span class="dossier-meta">С. МИХАЙЛІВКА САРАТСЬКОЇ ГРОМАДИ · ВІДКРИТТЯ 29 ЛИСТОПАДА 2024 Р.</span>
+      </div>
+      <h2>Музей української культури «Козацька Бессарабія»</h2>
+
+      <div class="split-grid" style="margin-top: var(--space-lg);">
+        <div class="prose">
+          <p>
+            Практичною складовою цього дослідження стало особисте відвідування музею «Козацька Бессарабія» в селі Михайлівка. Перша експозиція постала у 2023 р. в одній із кімнат сільського будинку культури завдяки дослідницькій ініціативі вчительки історії <strong>Валентини Козярчук</strong> (авторки книги «Михайлівка»), за активної участі <strong>Надії Спориш</strong> і мешканців громади, які передавали родинні речі.
+          </p>
+          <p>
+            Урочисте відкриття оновленого приміщення музею відбулося <strong>29 листопада 2024 р.</strong> до двохсотріччя Михайлівки (1824–2024). Водночас науковий підхід вимагає розрізняти назву закладу та хронологію окремих предметів: поряд зі знаряддями праці й документами, зібрання містить речі середини XX ст., які ілюструють безперервність культури села вже після ліквідації Дунайського війська.
+          </p>
+        </div>
+
+        <div class="aside-box">
+          <h3>Місцеві групи в усній пам’яті: «гарбузи» та «капорани»</h3>
+          <p style="margin-top: var(--space-xs);">
+            У краєзнавчих матеріалах Михайлівки фіксуються народні назви переселенських груп — «гарбузи» та «капорани». Вони не замінюють архівного обліку походження мешканців, проте цінно показують, як сама громада осмислювала внутрішні побутові відмінності між хвилями поселенців і берегла пам’ять про власні витоки.
+          </p>
+        </div>
+      </div>
+
+      <div class="controls-row" style="margin-top: var(--space-xl); margin-bottom: var(--space-md);">
+        <div class="control-group">
+          <span class="control-label">Хронологічна та тематична перевірка експозиції</span>
+          <div class="btn-row" role="group" aria-label="Фільтр експонатів музею">
+            <button type="button" class="btn is-active" onclick="filterMuseum('all', this)">Усі експонати</button>
+            <button type="button" class="btn" onclick="filterMuseum('tools', this)">Знаряддя праці</button>
+            <button type="button" class="btn" onclick="filterMuseum('textile', this)">Текстиль і побут</button>
+            <button type="button" class="btn" onclick="filterMuseum('docs', this)">Документи й мистецтво</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-grid" id="museum-grid"></div>
+    </section>
+
+    <!-- FOOTER / CONCLUSIONS & SOURCES -->
+    <footer class="reveal-section" style="border-top: var(--section-rule); padding-top: var(--space-xl);">
+      <div class="dossier-bar">
+        <span class="dossier-pill">ПІДСУМКИ ТА ДЖЕРЕЛА</span>
+        <span class="dossier-meta">АВТОРСЬКІ ВИСНОВКИ ПРОЄКТУ МАН</span>
+      </div>
+
+      <div class="split-grid">
+        <div class="prose">
+          <h3>Головні висновки дослідження</h3>
+          <p style="margin-top: var(--space-xs);">
+            Формування козацького населення Буджаку кінця XVIII — XIX ст. було тривалим і соціально неоднорідним процесом. На прикладі Білолісся (Акмангіта), Старокозачого та Михайлівки доведено три різні моделі постання козацьких сіл: змішане переселення кількох груп козацтва (1820), внутрішнє розселення сформованої громади (1827) та включення поселення відставних військових (заснованого 1824 р.) до Дунайського козацького війська у 1836 р.
+          </p>
+          <p>
+            Подальше опрацювання архівів і давніх карт разом із поповненням фондів музею «Козацька Бессарабія» дасть змогу точніше локалізувати станичні угіддя, некрополі та маршрути козацьких громад у Південній Бессарабії.
+          </p>
+        </div>
+
+        <details class="method-details" open>
+          <summary>Джерельна та історіографічна база дослідження</summary>
+          <p style="font-size: 0.9rem; color: var(--on-surface-variant);">
+            <strong>Монографії та наукові праці:</strong> Олена Бачинська («Дунайське козацьке військо. 1828–1868 рр.», «Козацтво в «післякозацьку добу»», статті з С. Ковальським про освіту в станицях Буджаку); Олександр Середа (османський адміністративно-територіальний устрій Буджаку); А. Ложешник та О. Ложешник (документи Державного архіву Одеської області щодо Р. Согутчевського, Г. Вареника, Акмангіта й хутора Михайлівка); Тарас Чухліб (похід 1683/1684 рр.); Анатолій Хромов (урядові проєкти); Віктор Задунайський (військова структура за Положенням 1844 р.); В’ячеслав Кушнір (рушники й регіональні групи українців Нижнього Подунав’я); М. Апонюк (родинні перекази); Т. Гончарук, С. Каюк, В. Мільчев, Л. Циганенко, С. Ушанова, В. Тимофєєв.
+          </p>
+          <p style="font-size: 0.9rem; color: var(--on-surface-variant);">
+            <strong>Картографія та краєзнавчі матеріали:</strong> Бартоломео Борґі «La Moldavia e la Bessarabia» (1817) і Василь П’ядешев «Генеральна карта Бессарабської області» (1829) за каталогом David Rumsey Historical Map Collection; опис храму в Михайлівці Романа Маленкова; матеріали відкриття й фондів музею «Козацька Бессарабія» (Валентина Козярчук, Надія Спориш, О. Піднебесна, видання «Бессарабія.UA» та портал Travels in Ukraine); проєкт «Аккерманіка».
+          </p>
+        </details>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Read CSS custom properties from :root so JS charts & vector maps share exact design tokens
+    function cssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    const TOKENS = {
+      levelA: cssToken('--level-a'),
+      levelB: cssToken('--level-b'),
+      levelBText: cssToken('--level-b-text'),
+      levelC: cssToken('--level-c'),
+      levelCText: cssToken('--level-c-text'),
+      caution: cssToken('--caution-stroke'),
+      secondary: cssToken('--secondary'),
+      primaryContainer: cssToken('--primary-container'),
+      onSurface: cssToken('--on-surface'),
+      onSurfaceVariant: cssToken('--on-surface-variant'),
+      landUa: cssToken('--map-land-ua'),
+      landNeighbor: cssToken('--map-land-neighbor'),
+      mapBorder: cssToken('--map-border'),
+      mapWaterStroke: cssToken('--map-water-stroke'),
+      mapOcean: cssToken('--map-ocean'),
+      data1: cssToken('--data-1'),
+      data2: cssToken('--data-2'),
+      data3: cssToken('--data-3'),
+      data4: cssToken('--data-4'),
+      outlineVariant: cssToken('--outline-variant')
+    };
+
+    // 7 Core Locations (exact geographic coordinates for Budzhak & Odesa)
+    const LOCATIONS = [
+      {
+        id: `odesa`,
+        num: `01`,
+        name: `Одеса`,
+        altName: `Вихідний адміністративний та портовий центр`,
+        coords: [46.4825, 30.7233],
+        stage: `settlement`,
+        roleBadge: `Адміністративний центр · Вихідна точка`,
+        dates: `1824 р., 1827 р., 1854 р.`,
+        keyFigures: `95 відставних військових · 2-й Дунайський полк`,
+        summary: `Одеса відіграла роль вихідного пункту одразу для двох процесів у Буджаку. У 1824 р. звідси переселили 95 відставних унтерофіцерів і солдатів, які заснували Михайлівку. 29 січня 1827 р. урядовими приписами передбачалося оформлення запорожців через Кишинів на Акмангіт. Під час Кримської війни у 1854 р. 2-й Дунайський козацький полк брав участь в обороні Одеси та полоненні екіпажу британського пароплавофрегата «Тигр».`,
+        heritageNote: `Осередок чумацьких і торговельних зв’язків Півдня України; пряму участь кожної окремої станиці в перевезеннях до міста потрібно підтверджувати господарськими документами.`,
+        routeIds: [`A2`, `V1`]
+      },
+      {
+        id: `akmanhit`,
+        num: `02`,
+        name: `Акмангіт / Білолісся`,
+        altName: `Іст. Акмангіт — сучасне с. Білолісся`,
+        coords: [45.9256, 29.6989],
+        stage: `settlement`,
+        roleBadge: `Опорна станиця · Перша школа (1835)`,
+        dates: `1820 р., 1827 р., 1829–1835 рр., 1835 р., 1837 р.`,
+        keyFigures: `Марко Твердохліб, Йосип Губа, Роман Согутчевський, отаман С. Василевський`,
+        summary: `У 1820 р. в Акмангіті оселилися 38 козацьких родин різного походження — чорноморського, усть-дунайського та задунайського. У 1827 р. частина громади перейшла до урочища Чеймакчія, заснувавши Старокозаче. Земельна справа 1829–1835 рр. виявила здачу спірних угідь Акмангіта та хутора Михайлівка в приватну оренду. Саме тут у 1835 р. відкрили першу школу Дунайського війська, а 1837 р. п’ятьох найкращих учнів скерували до Київського військового шпиталю вивчати фельдшерську справу.`,
+        heritageNote: `Приклад багатоскладової козацької громади, чия школа вистояла навіть після фінансового скорочення освітньої мережі війська.`,
+        routeIds: [`B2`, `A1`, `V1`, `V3`]
+      },
+      {
+        id: `starokozache`,
+        num: `03`,
+        name: `Старокозаче`,
+        altName: `Урочище Чеймакчія (назва збережена)`,
+        coords: [46.3369, 29.9853],
+        stage: `settlement`,
+        roleBadge: `Станиця внутрішнього переселення · Школа`,
+        dates: `1827 р., 1828 р., кін. 1830-х — 1840-ві рр.`,
+        keyFigures: `Вихідці з акмангітської козацької громади`,
+        summary: `Засноване у 1827 р. частиною козацького населення Акмангіта в урочищі Чеймакчія. Документально простежений зв’язок між двома громадами доводить, що мережа станиць розросталася не лише внаслідок переходів з-за Дунаю, а й через внутрішню міграцію всередині Буджаку. Разом з Акмангітом і Волонтирівкою Старокозаче становило поселенську основу Дунайського козацького війська в Аккерманському повіті.`,
+        heritageNote: `Назва села зберігає пам’ять про козацький етап; станична школа, відкрита наприкінці 1830-х рр., належала до трьох найстійкіших осередків освіти у війську.`,
+        routeIds: [`A1`, `V3`, `M1`]
+      },
+      {
+        id: `mykhailivka`,
+        num: `04`,
+        name: `Михайлівка`,
+        altName: `Нині село Саратської громади Білгород-Дністровського р-ну`,
+        coords: [45.9785, 29.7420],
+        stage: `host`,
+        roleBadge: `Ключовий кейс · Храм 1860–1863 · Музей`,
+        dates: `1824 р. (заснування), 1836 р. (включення), 1860–1863 рр., 29.11.2024 р.`,
+        keyFigures: `95 відставних військових · В. Козярчук, Н. Спориш`,
+        summary: `Важливе джерелознавче уточнення роботи: Михайлівку заснували 1824 р. 95 відставних унтерофіцерів і солдатів з Одеси — тобто до створення Дунайського війська. Статус козацької станиці поселення набуло у 1836 р. після включення до складу Дунайського козацького війська. У першій половині 1840-х рр. тут діяла станична школа.`,
+        heritageNote: `Збережено мурований храм Архистратига Михаїла (1860–1863, закритий 1962, відновлений 1989), локальні перекази про групи «гарбузи» й «капорани» та музей «Козацька Бессарабія» (2023 / 29.11.2024).`,
+        routeIds: [`A2`, `V3`, `M2`]
+      },
+      {
+        id: `drakuli`,
+        num: `05`,
+        name: `Дракулі / Трудове`,
+        altName: `Іст. Дракулі — сучасне с. Трудове (Кілійська громада)`,
+        coords: [45.5880, 29.3810],
+        stage: `settlement`,
+        roleBadge: `Ранній задунайський осередок · Рівень Б`,
+        dates: `1818 р.`,
+        keyFigures: `Вихідці із задунайського козацького середовища`,
+        summary: `У 1818 р. в Дракулях осіла частина задунайських козаків — це один із найраніших документально зафіксованих осередків козацького розселення в Бессарабії. Проте наявні матеріали не підтверджують, що громада Акмангіта вийшла саме з Дракулів, тому Дракулі та Акмангіт розглядаються як окремі місця осідання, а не ланки єдиного маршруту.`,
+        heritageNote: `Приклад напрямку рівня Б: відомі середовище походження та пункт прибуття (Нижнє Подунав’я → Дракулі), але точна переправа й зупинки не встановлені.`,
+        routeIds: [`B1`, `M1`]
+      },
+      {
+        id: `sasyk`,
+        num: `06`,
+        name: `Озеро Сасик (с. Глибоке)`,
+        altName: `Старовинне кладовище на березі лиману Сасик (Кундук)`,
+        coords: [45.7350, 29.6150],
+        stage: `host`,
+        roleBadge: `Пам’ятка некрополістики · Кам’яні хрести`,
+        dates: `XIX ст. (потребує епіграфічної звірки)`,
+        keyFigures: `Місцеві православні та прибережні громади Буджаку`,
+        summary: `Поблизу с. Глибоке на березі озера Сасик розташоване старовинне кладовище, де збереглися кам’яні надгробні хрести. Їхня форма, різьблена орнаментика, символіка та збережені написи є цінним матеріальним джерелом для вивчення поховальної культури й соціальної структури Буджаку.`,
+        heritageNote: `Методологічне застереження: сам факт наявності кам’яного хреста не доводить автоматично козацького поховання — кожен об’єкт потребує перевірки датування, написів і заселення прилеглої округи.`,
+        routeIds: [`V3`]
+      },
+      {
+        id: `akkerman`,
+        num: `07`,
+        name: `Аккерман / Миколаївка-Новоросійська`,
+        altName: `Білгород-Дністровський та центр Новоросійського війська (с. Миколаївка)`,
+        coords: [46.1950, 30.3480],
+        secondaryCoords: [45.9080, 30.2230],
+        secondaryName: `Миколаївка-Новоросійська`,
+        stage: `host`,
+        roleBadge: `Адміністративний, освітній та сакральний дует`,
+        dates: `1861 р., 1863 р., 1864–1866 рр.`,
+        keyFigures: `Наказний отаман І. Гангардт, інспектор Постельс, П. Гапонов, М. Марченко, Г. Победа, о. В. Завойчинський`,
+        summary: `Аккерман (Білгород-Дністровський) слугував повітовим адміністративним і торговельним осередком для козацьких станиць; у 1861 р. тут за проєктом Івана Гангардта відкрили трикласне військове училище та 4 парафіяльні школи (високо оцінені інспектором Постельсом у 1863 р.). У 1864 р. училище перенесли до Миколаївки-Новоросійської — адміністративного центру Новоросійського козацького війська, де у 1865–1866 рр. навчалися 34 учні.`,
+        heritageNote: `У Миколаївці-Новоросійській діяв головний храм Святого Миколая Чудотворця — духовний центр Дунайського та Новоросійського військ.`,
+        routeIds: [`V2`, `V3`]
+      }
+    ];
+
+    // Context anchor points (non-7 primary) for accurate geographic orientation of vectors
+    const CONTEXT_POINTS = [
+      { id: `chisinau`, name: `Кишинів (обласний уряд Бессарабії)`, coords: [47.0105, 28.8638] },
+      { id: `danube_origin`, name: `Нижнє Подунав’я (витоки задунайців)`, coords: [45.2800, 29.0500] },
+      { id: `kiliia`, name: `Кілія (торговельний порт)`, coords: [45.4550, 29.2650] }
+    ];
+
+    // Reconstructed Routes with 3-tier verification + refuted hypotheses
+    const ROUTES = [
+      {
+        id: `A1`,
+        code: `А-01`,
+        name: `Акмангіт (Білолісся) → Старокозаче`,
+        level: `A`,
+        levelLabel: `Рівень А · Підтверджений перехід`,
+        stage: `settlement`,
+        date: `1827 р.`,
+        points: [[45.9256, 29.6989], [46.3369, 29.9853]],
+        description: `Найвиразніше задокументоване внутрішнє переселення в Буджаку: перехід частини козаків Акмангіта до урочища Чеймакчія. Встановлено вихідний пункт, кінцеве село та рік, проте точна лінія степової дороги не зафіксована.`
+      },
+      {
+        id: `A2`,
+        code: `А-02`,
+        name: `Одеса → Михайлівка`,
+        level: `A`,
+        levelLabel: `Рівень А · Підтверджений перехід`,
+        stage: `settlement`,
+        date: `1824 р.`,
+        points: [[46.4825, 30.7233], [45.9785, 29.7420]],
+        description: `Заснування майбутньої станиці переселенням 95 відставних унтерофіцерів і солдатів з Одеси (за О. Бачинською). Поселення набуло козацького статусу пізніше — при включенні до Дунайського війська у 1836 р.`
+      },
+      {
+        id: `B1`,
+        code: `Б-01`,
+        name: `Нижнє Подунав’я (задунайське середовище) → Дракулі (Трудове)`,
+        level: `B`,
+        levelLabel: `Рівень Б · Відомі пункти без деталей`,
+        stage: `settlement`,
+        date: `1818 р.`,
+        points: [[45.2800, 29.0500], [45.5880, 29.3810]],
+        description: `Перехід і оселення групи задунайських козаків у с. Дракулі (нині Трудове). Відомо середовище виходу та пункт прибуття, але конкретна переправа через Дунай і проміжні зупинки джерелами не уточнені.`
+      },
+      {
+        id: `B2`,
+        code: `Б-02`,
+        name: `Задунайські та чорноморські осередки → Акмангіт (Білолісся)`,
+        level: `B`,
+        levelLabel: `Рівень Б · Відомі пункти без деталей`,
+        stage: `settlement`,
+        date: `1820 р.`,
+        points: [[45.2800, 29.0500], [45.9256, 29.6989]],
+        description: `Оселення в Акмангіті 38 родин чорноморського, усть-дунайського та задунайського походження (Р. Согутчевський, М. Твердохліб, Й. Губа). Неоднорідність вихідців виключає зображення цього процесу як одного військового маршу.`
+      },
+      {
+        id: `V1`,
+        code: `В-01`,
+        name: `Одеса → Кишинів → Акмангіт`,
+        level: `V`,
+        levelLabel: `Рівень В · Адміністративний припис`,
+        stage: `settlement`,
+        date: `29 січня 1827 р.`,
+        points: [[46.4825, 30.7233], [47.0105, 28.8638], [45.9256, 29.6989]],
+        description: `Адміністративний припис передбачав видачу запорожцям документів в Одесі для прямування до Кишинева та звернення до обласного уряду у справі поселення в Акмангіті. Документ фіксує наказ влади, але не є звітом про фактичний перехід.`
+      },
+      {
+        id: `V2`,
+        code: `В-02`,
+        name: `Аккерман ↔ Миколаївка-Новоросійська`,
+        level: `V`,
+        levelLabel: `Рівень В · Службово-освітній зв’язок`,
+        stage: `host`,
+        date: `1861–1864 рр.`,
+        points: [[46.1950, 30.3480], [45.9080, 30.2230]],
+        description: `Функціональний адміністративний та освітній зв’язок: перенесення трикласного військового училища з повітового Аккермана (відкритого 1861 р.) до столиці Новоросійського козацького війська Миколаївки-Новоросійської у 1864 р.`
+      },
+      {
+        id: `V3`,
+        code: `В-03`,
+        name: `Станиці (Акмангіт, Михайлівка, Старокозаче) ↔ Аккерман / Кілія / Сасик`,
+        level: `V`,
+        levelLabel: `Рівень В · Функціональний господарський зв’язок`,
+        stage: `host`,
+        date: `1828–1868 рр.`,
+        points: [[45.9785, 29.7420], [46.1950, 30.3480]],
+        extraSegments: [
+          [[45.9256, 29.6989], [45.4550, 29.2650]],
+          [[45.9256, 29.6989], [45.7350, 29.6150]]
+        ],
+        description: `Ймовірні торговельні, поштові та господарські зв’язки між козацькими громадами й міськими портами Буджаку (Аккерман, Кілія, прибережна зона Сасику). Стрілка позначає близькість і економічну доцільність без дорожнього опису кожного рейсу.`
+      },
+      {
+        id: `M1`,
+        code: `З-01`,
+        name: `Гіпотеза: Дракулі → Акмангіт → Старокозаче (як єдиний маршрут)`,
+        level: `M`,
+        levelLabel: `Застереження · Непідтверджена гіпотеза`,
+        stage: `early`,
+        date: `Спростовано`,
+        points: [[45.5880, 29.3810], [45.9256, 29.6989]],
+        description: `Спростоване припущення: наявні джерела не підтверджують масового переходу громади з Дракулів до Акмангіта. Це були два окремі осередки осідання, і лише ділянка Акмангіт → Старокозаче має рівень А.`
+      },
+      {
+        id: `M2`,
+        code: `З-02`,
+        name: `Гіпотеза: Задунайська Січ → пряме заснування Михайлівки`,
+        level: `M`,
+        levelLabel: `Застереження · Хронологічна помилка`,
+        stage: `early`,
+        date: `Спростовано`,
+        points: [[45.2800, 29.0500], [45.9785, 29.7420]],
+        description: `Недостатньо обґрунтоване твердження: Михайлівку заснували 1824 р. відставні солдати й унтерофіцери з Одеси (до створення Дунайського війська 1828 р.), а статус станиці вона отримала лише в 1836 р.`
+      }
+    ];
+
+    // Museum exhibits data
+    const MUSEUM_EXHIBITS = [
+      {
+        name: `Плуг`,
+        category: `tools`,
+        era: `XIX — поч. XX ст.`,
+        eraClass: `museum-era-xix`,
+        note: `Ілюструє основу степового землеробства жителів Михайлівки, де вирощування пшениці та ячменю залежало від наявності тяглових волів і справного реманенту.`
+      },
+      {
+        name: `Ковальський леміш`,
+        category: `tools`,
+        era: `XIX — поч. XX ст.`,
+        eraClass: `museum-era-xix`,
+        note: `Свідчить про взаємозв’язок сільського господарства та місцевих ремесел — виготовлення й ремонту оральних знарядь у степовому поселенні.`
+      },
+      {
+        name: `Вишиті рушники та хустки`,
+        category: `textile`,
+        era: `Традиційний побут`,
+        eraClass: `museum-era-xix`,
+        note: `Відображають домашнє ткацтво, оздоблення житла, обрамлення ікон і родинну обрядовість; вимагають окремої атрибуції власників для датування.`
+      },
+      {
+        name: `Домотканий килим`,
+        category: `textile`,
+        era: `1940-ві рр. (XX ст.)`,
+        eraClass: `museum-era-xx`,
+        note: `Датований 1940-ми роками: важливий приклад культури села середини XX ст., який не можна помилково видавати за річ доби Дунайського козацького війська.`
+      },
+      {
+        name: `Картини та краєзнавчі документи`,
+        category: `docs`,
+        era: `XX — XXI ст.`,
+        eraClass: `museum-era-xx`,
+        note: `Зібрані за участі вчительки історії Валентини Козярчук, Надії Спориш та громади села матеріали, що фіксують родинну пам’ять і 200-літню історію Михайлівки.`
+      }
+    ];
+
+    // Global interactive state
+    let map = null;
+    let selectedLocationId = `mykhailivka`;
+    let selectedRouteId = null;
+    let activeStage = `all`;
+    let activeLevels = { A: true, B: true, V: true, M: false };
+    let routeLayers = {};
+    let markerObjects = {};
+
+    function levelBadgeClass(level) {
+      if (level === `A`) return `tag-a`;
+      if (level === `B`) return `tag-b`;
+      if (level === `V`) return `tag-c`;
+      return `tag-m`;
+    }
+
+    function levelStyle(level, isSelected) {
+      const w = isSelected ? 5 : 3.2;
+      if (level === `A`) return { color: TOKENS.levelA, weight: w + 0.5, dashArray: null, opacity: 0.95 };
+      if (level === `B`) return { color: TOKENS.levelB, weight: w, dashArray: `9 6`, opacity: 0.92 };
+      if (level === `V`) return { color: TOKENS.levelC, weight: w, dashArray: `3 6`, opacity: 0.9 };
+      return { color: TOKENS.caution, weight: w - 0.5, dashArray: `2 8`, opacity: 0.8 };
+    }
+
+    // Build location pills and catalog cards
+    function renderLocationPills() {
+      const container = document.getElementById(`location-pills`);
+      if (!container) return;
+      container.innerHTML = LOCATIONS.map(loc => `
+        <button type="button"
+                class="loc-pill ${loc.id === selectedLocationId ? 'is-active' : ''}"
+                onclick="selectLocation('${loc.id}', true)">
+          <span class="loc-pill-num">${loc.num}</span>
+          <span>${loc.name}</span>
+        </button>
+      `).join(``);
+    }
+
+    function renderLocationCatalog() {
+      const grid = document.getElementById(`locations-grid`);
+      if (!grid) return;
+      grid.innerHTML = LOCATIONS.map(loc => `
+        <article class="location-card ${loc.id === selectedLocationId ? 'is-selected-card' : ''}" id="card-${loc.id}">
+          <div class="location-card-header">
+            <div>
+              <span class="index-num">ЛОКАЦІЯ ${loc.num}</span>
+              <h3 style="margin-top: 2px;">${loc.name}</h3>
+              <div class="location-subtitle">${loc.altName}</div>
+            </div>
+            <span class="tag-chip tag-stone">${loc.dates.split(',')[0]}</span>
+          </div>
+          <p style="font-size: 0.9375rem;">${loc.summary}</p>
+          <p style="font-size: 0.875rem; color: var(--on-surface-variant);">
+            <strong>Спадщина і джерела:</strong> ${loc.heritageNote}
+          </p>
+          <div class="location-card-footer">
+            <span class="dossier-meta">${loc.keyFigures}</span>
+            <button type="button" class="btn btn-secondary" onclick="jumpToLocationOnMap('${loc.id}')">
+              На карті
+            </button>
+          </div>
+        </article>
+      `).join(``);
+    }
+
+    function renderInspector() {
+      const panel = document.getElementById(`location-inspector`);
+      if (!panel) return;
+      const idx = LOCATIONS.findIndex(l => l.id === selectedLocationId);
+      const loc = LOCATIONS[idx >= 0 ? idx : 0];
+      const prevLoc = LOCATIONS[(idx - 1 + LOCATIONS.length) % LOCATIONS.length];
+      const nextLoc = LOCATIONS[(idx + 1) % LOCATIONS.length];
+
+      const connectedRoutes = ROUTES.filter(r => loc.routeIds.includes(r.id));
+
+      panel.innerHTML = `
+        <div>
+          <div class="inspector-meta-row">
+            <span class="index-num">ДОСЬЄ ЛОКАЦІЇ ${loc.num} / 07</span>
+            <span class="tag-chip tag-stone">${loc.roleBadge}</span>
+          </div>
+          <h3 style="margin-top: var(--space-xs); font-size: 1.5rem;">${loc.name}</h3>
+          <div class="location-subtitle" style="margin-bottom: var(--space-md);">${loc.altName}</div>
+
+          <div class="inspector-facts">
+            <div class="fact-item">
+              <span class="fact-label">Ключові дати</span>
+              <span class="fact-val">${loc.dates}</span>
+            </div>
+            <div class="fact-item">
+              <span class="fact-label">Згадані постаті / групи</span>
+              <span class="fact-val">${loc.keyFigures}</span>
+            </div>
+          </div>
+
+          <p style="margin-top: var(--space-md); font-size: 0.9375rem;">${loc.summary}</p>
+          <p style="font-size: 0.875rem; color: var(--on-surface-variant); background: var(--surface-container); padding: var(--space-sm) var(--space-md); border-radius: var(--rounded);">
+            <strong>Спадщина та застереження:</strong> ${loc.heritageNote}
+          </p>
+
+          <div class="inspector-routes" style="margin-top: var(--space-md);">
+            <span class="control-label">Пов’язані маршрути та гіпотези (натисніть для підсвічування):</span>
+            ${connectedRoutes.map(r => `
+              <button type="button"
+                      class="route-link-btn ${selectedRouteId === r.id ? 'is-active-route' : ''}"
+                      onclick="focusRoute('${r.id}')">
+                <span><strong>${r.code}</strong> · ${r.name}</span>
+                <span class="tag-chip ${levelBadgeClass(r.level)}">${r.level === 'M' ? 'Застер.' : 'Рівень ' + (r.level === 'V' ? 'В' : r.level === 'B' ? 'Б' : 'А')}</span>
+              </button>
+            `).join(``)}
+          </div>
+        </div>
+
+        <div class="inspector-nav">
+          <button type="button" class="btn btn-secondary" onclick="selectLocation('${prevLoc.id}', true)">← ${prevLoc.num} ${prevLoc.name.split(' / ')[0]}</button>
+          <button type="button" class="btn btn-secondary" onclick="selectLocation('${nextLoc.id}', true)">${nextLoc.num} ${nextLoc.name.split(' / ')[0]} →</button>
+        </div>
+      `;
+    }
+
+    function renderRouteTable(filterLevel) {
+      const tbody = document.getElementById(`route-table-body`);
+      if (!tbody) return;
+      const rows = ROUTES.filter(r => filterLevel === `all` || r.level === filterLevel);
+      tbody.innerHTML = rows.map(r => `
+        <tr class="${selectedRouteId === r.id ? 'is-highlighted' : ''}">
+          <td><span class="index-num">${r.code}</span></td>
+          <td><strong>${r.name}</strong></td>
+          <td style="white-space: nowrap;">${r.date}</td>
+          <td><span class="tag-chip ${levelBadgeClass(r.level)}">${r.levelLabel}</span></td>
+          <td>${r.description}</td>
+          <td>
+            <button type="button" class="btn btn-secondary" style="min-height: 36px; padding: 0.25rem 0.65rem; font-size: 0.8rem;" onclick="jumpToRouteOnMap('${r.id}')">
+              На карті
+            </button>
+          </td>
+        </tr>
+      `).join(``);
+    }
+
+    function renderMuseumCatalog(categoryFilter) {
+      const grid = document.getElementById(`museum-grid`);
+      if (!grid) return;
+      const items = MUSEUM_EXHIBITS.filter(item => categoryFilter === `all` || item.category === categoryFilter);
+      grid.innerHTML = items.map(item => `
+        <article class="museum-card">
+          <div class="figure-card-head">
+            <h3 style="margin: 0;">${item.name}</h3>
+            <span class="tag-chip ${item.eraClass}">${item.era}</span>
+          </div>
+          <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">${item.note}</p>
+        </article>
+      `).join(``);
+    }
+
+    // Leaflet Schematic Regional Map Initialization (Pattern 8 + Regional Hydrography)
+    function initMap() {
+      const mapEl = document.getElementById(`budzhak-map`);
+      if (!mapEl || typeof L === `undefined`) return;
+
+      map = L.map(`budzhak-map`, {
+        center: [46.02, 29.88],
+        zoom: 8,
+        minZoom: 7,
+        maxZoom: 10,
+        scrollWheelZoom: false
+      });
+
+      map.attributionControl.setPrefix(false);
+      map.attributionControl.addAttribution(`Схематична основа: точні координати поселень та гідрографія Буджаку · Дані: проєкт МАН (2026)`);
+
+      L.control.scale({ imperial: false, metric: true, position: `bottomleft` }).addTo(map);
+
+      // Schematic land polygon northwest of the Black Sea coast (Danube Delta to Odesa Bay & Dnieper-Bug coast)
+      const mainlandCoords = [
+        [48.20, 26.80],
+        [48.20, 32.50],
+        [46.65, 32.50],
+        [46.62, 31.30],
+        [46.55, 30.86],
+        [46.48, 30.76],
+        [46.31, 30.67],
+        [46.07, 30.48],
+        [45.88, 30.23],
+        [45.81, 30.07],
+        [45.65, 29.70],
+        [45.52, 29.63],
+        [45.38, 29.68],
+        [45.10, 29.62],
+        [44.60, 28.90],
+        [44.60, 26.80]
+      ];
+      L.polygon(mainlandCoords, {
+        fillColor: TOKENS.landUa,
+        fillOpacity: 0.92,
+        color: TOKENS.mapBorder,
+        weight: 1.6,
+        interactive: false
+      }).addTo(map);
+
+      // Trans-Danube (Dobruja / Zakordonnia) subtle tint south of the Danube river
+      const transDanubeCoords = [
+        [45.22, 28.10],
+        [45.45, 28.28],
+        [45.34, 28.83],
+        [45.43, 29.26],
+        [45.40, 29.60],
+        [45.38, 29.68],
+        [44.60, 28.90],
+        [44.60, 28.10]
+      ];
+      L.polygon(transDanubeCoords, {
+        fillColor: TOKENS.landNeighbor,
+        fillOpacity: 0.9,
+        color: TOKENS.mapBorder,
+        weight: 0.8,
+        interactive: false
+      }).addTo(map);
+
+      // Dniester Liman (Estuary) & River
+      const dniesterLimanCoords = [
+        [46.07, 30.46],
+        [46.15, 30.39],
+        [46.20, 30.35],
+        [46.32, 30.18],
+        [46.40, 30.22],
+        [46.33, 30.36],
+        [46.24, 30.43],
+        [46.13, 30.47]
+      ];
+      L.polygon(dniesterLimanCoords, {
+        fillColor: TOKENS.mapOcean,
+        fillOpacity: 1,
+        color: TOKENS.mapWaterStroke,
+        weight: 1.4,
+        interactive: false
+      }).addTo(map);
+
+      const dniesterRiver = [
+        [46.36, 30.21],
+        [46.42, 30.08],
+        [46.52, 29.96],
+        [46.68, 29.82],
+        [46.88, 29.58],
+        [47.18, 29.32]
+      ];
+      L.polyline(dniesterRiver, {
+        color: TOKENS.mapWaterStroke,
+        weight: 2.6,
+        interactive: false
+      }).addTo(map);
+
+      // Lake Sasyk (Kunduk) next to Hlyboke (Loc 06)
+      const sasykCoords = [
+        [45.64, 29.66],
+        [45.73, 29.62],
+        [45.82, 29.64],
+        [45.83, 29.69],
+        [45.74, 29.71],
+        [45.65, 29.69]
+      ];
+      L.polygon(sasykCoords, {
+        fillColor: TOKENS.mapOcean,
+        fillOpacity: 1,
+        color: TOKENS.mapWaterStroke,
+        weight: 1.4,
+        interactive: false
+      }).addTo(map);
+
+      // Danube River & Kiliia Branch
+      const danubeRiver = [
+        [45.18, 28.05],
+        [45.45, 28.28],
+        [45.34, 28.83],
+        [45.43, 29.26],
+        [45.40, 29.59],
+        [45.38, 29.72]
+      ];
+      L.polyline(danubeRiver, {
+        color: TOKENS.mapWaterStroke,
+        weight: 3.2,
+        interactive: false
+      }).addTo(map);
+
+      // Subtle geographic & hydrographic cartographic labels
+      const geoLabels = [
+        { coords: [46.12, 29.42], text: `БУДЖАЦЬКИЙ СТЕП`, water: false },
+        { coords: [45.68, 30.48], text: `ЧОРНЕ МОРЕ`, water: true },
+        { coords: [46.23, 30.32], text: `Дністровський лиман`, water: true },
+        { coords: [45.75, 29.74], text: `Оз. Сасик`, water: true },
+        { coords: [45.32, 28.60], text: `р. Дунай`, water: true },
+        { coords: [46.63, 29.92], text: `р. Дністер`, water: true },
+        { coords: [45.16, 29.10], text: `Задунайщина`, water: false }
+      ];
+      geoLabels.forEach(gl => {
+        L.marker(gl.coords, {
+          interactive: false,
+          icon: L.divIcon({
+            className: ``,
+            html: `<div class="map-geo-label ${gl.water ? 'is-water' : ''}">${gl.text}</div>`,
+            iconSize: [140, 18],
+            iconAnchor: [70, 9]
+          })
+        }).addTo(map);
+      });
+
+      drawRoutesAndMarkers();
+      map.invalidateSize();
+
+      window.addEventListener(`resize`, () => {
+        if (map) map.invalidateSize();
+      });
+    }
+
+    function drawRoutesAndMarkers() {
+      if (!map) return;
+
+      // Clear existing route layers
+      Object.values(routeLayers).forEach(group => map.removeLayer(group));
+      routeLayers = {};
+
+      ROUTES.forEach(r => {
+        const isStageMatch = activeStage === `all` || r.stage === activeStage || (activeStage === `early` && r.level === `M`);
+        const isVisible = activeLevels[r.level] && isStageMatch;
+        if (!isVisible) return;
+
+        const group = L.layerGroup();
+        const styleOpts = levelStyle(r.level, selectedRouteId === r.id);
+
+        const mainLine = L.polyline(r.points, styleOpts);
+        mainLine.bindTooltip(`<strong>${r.code}: ${r.name}</strong><br>${r.levelLabel} (${r.date})`, { sticky: true });
+        mainLine.on(`click`, () => focusRoute(r.id));
+        mainLine.addTo(group);
+
+        if (r.extraSegments) {
+          r.extraSegments.forEach(seg => {
+            const subLine = L.polyline(seg, styleOpts);
+            subLine.bindTooltip(`<strong>${r.code}: ${r.name}</strong><br>${r.levelLabel}`, { sticky: true });
+            subLine.on(`click`, () => focusRoute(r.id));
+            subLine.addTo(group);
+          });
+        }
+
+        // Direction midpoint arrow badge for clarity
+        const pLast = r.points[r.points.length - 1];
+        const pPrev = r.points[r.points.length - 2];
+        if (pPrev && pLast) {
+          const midLat = (pPrev[0] + pLast[0]) / 2;
+          const midLng = (pPrev[1] + pLast[1]) / 2;
+          const badge = L.circleMarker([midLat, midLng], {
+            radius: selectedRouteId === r.id ? 6 : 4.5,
+            color: styleOpts.color,
+            fillColor: TOKENS.landUa,
+            fillOpacity: 1,
+            weight: 2
+          });
+          badge.bindTooltip(`${r.code} (${r.date})`);
+          badge.on(`click`, () => focusRoute(r.id));
+          badge.addTo(group);
+        }
+
+        group.addTo(map);
+        routeLayers[r.id] = group;
+      });
+
+      // Clear and re-render markers so pins stay on top of lines
+      Object.values(markerObjects).forEach(m => map.removeLayer(m));
+      markerObjects = {};
+
+      // Context diamonds
+      CONTEXT_POINTS.forEach(cp => {
+        const icon = L.divIcon({
+          className: ``,
+          html: `<div class="map-pin-context" title="${cp.name}"></div>`,
+          iconSize: [14, 14],
+          iconAnchor: [7, 7]
+        });
+        const m = L.marker(cp.coords, { icon: icon })
+          .bindTooltip(cp.name, { direction: `top`, className: `map-label-tooltip` })
+          .addTo(map);
+        markerObjects[cp.id] = m;
+      });
+
+      // 7 Core Locations
+      LOCATIONS.forEach(loc => {
+        const isSel = loc.id === selectedLocationId;
+        const icon = L.divIcon({
+          className: ``,
+          html: `<div class="map-pin ${isSel ? 'is-selected' : ''}">${loc.num}</div>`,
+          iconSize: [28, 28],
+          iconAnchor: [14, 14]
+        });
+        const marker = L.marker(loc.coords, { icon: icon, zIndexOffset: isSel ? 500 : 100 })
+          .bindTooltip(`${loc.num}. ${loc.name}`, { direction: `top`, offset: [0, -14], className: `map-label-tooltip` })
+          .on(`click`, () => selectLocation(loc.id, false))
+          .addTo(map);
+        markerObjects[loc.id] = marker;
+
+        // Paired marker for Mykolaivka-Novorosiiska under 07
+        if (loc.secondaryCoords) {
+          const secIcon = L.divIcon({
+            className: ``,
+            html: `<div class="map-pin ${isSel ? 'is-selected' : ''}">07б</div>`,
+            iconSize: [30, 28],
+            iconAnchor: [15, 14]
+          });
+          const secMarker = L.marker(loc.secondaryCoords, { icon: secIcon, zIndexOffset: isSel ? 500 : 90 })
+            .bindTooltip(`07б. ${loc.secondaryName} (1864 р.)`, { direction: `bottom`, offset: [0, 14], className: `map-label-tooltip` })
+            .on(`click`, () => selectLocation(loc.id, false))
+            .addTo(map);
+          markerObjects[loc.id + `_sec`] = secMarker;
+        }
+      });
+    }
+
+    // Hoisted interactive handlers
+    function selectLocation(locId, shouldFly) {
+      selectedLocationId = locId;
+      selectedRouteId = null;
+      renderLocationPills();
+      renderLocationCatalog();
+      renderInspector();
+      drawRoutesAndMarkers();
+
+      const loc = LOCATIONS.find(l => l.id === locId);
+      if (map && loc && shouldFly) {
+        map.flyTo(loc.coords, 9, { duration: 0.6 });
+      }
+    }
+
+    function jumpToLocationOnMap(locId) {
+      const mapSection = document.getElementById(`interactive-map`);
+      if (mapSection) mapSection.scrollIntoView({ behavior: `smooth`, block: `start` });
+      selectLocation(locId, true);
+    }
+
+    function focusRoute(routeId) {
+      const route = ROUTES.find(r => r.id === routeId);
+      if (!route) return;
+      if (!activeLevels[route.level]) {
+        activeLevels[route.level] = true;
+        const toggleBtn = document.getElementById(`toggle-` + route.level);
+        if (toggleBtn) toggleBtn.setAttribute(`aria-pressed`, `true`);
+      }
+      selectedRouteId = routeId;
+      renderInspector();
+      renderRouteTable(`all`);
+      drawRoutesAndMarkers();
+      if (map) {
+        const bounds = L.latLngBounds(route.points);
+        map.flyToBounds(bounds, { padding: [50, 50], maxZoom: 9, duration: 0.6 });
+      }
+    }
+
+    function jumpToRouteOnMap(routeId) {
+      const mapSection = document.getElementById(`interactive-map`);
+      if (mapSection) mapSection.scrollIntoView({ behavior: `smooth`, block: `start` });
+      focusRoute(routeId);
+    }
+
+    function setStageFilter(stage, btn) {
+      activeStage = stage;
+      const parent = btn ? btn.parentElement : null;
+      if (parent) {
+        parent.querySelectorAll(`.btn`).forEach(b => b.classList.remove(`is-active`));
+      }
+      if (btn) btn.classList.add(`is-active`);
+      drawRoutesAndMarkers();
+    }
+
+    function toggleLevel(level, btn) {
+      activeLevels[level] = !activeLevels[level];
+      if (btn) btn.setAttribute(`aria-pressed`, activeLevels[level] ? `true` : `false`);
+      drawRoutesAndMarkers();
+    }
+
+    function focusBudzhak() {
+      if (map) map.flyTo([46.02, 29.95], 8, { duration: 0.5 });
+    }
+
+    function focusFullExtent() {
+      if (map) {
+        map.flyToBounds([[45.22, 28.75], [47.06, 30.80]], { padding: [24, 24], duration: 0.6 });
+      }
+    }
+
+    function filterRouteTable(level, btn) {
+      const parent = btn ? btn.parentElement : null;
+      if (parent) {
+        parent.querySelectorAll(`.btn`).forEach(b => b.classList.remove(`is-active`));
+      }
+      if (btn) btn.classList.add(`is-active`);
+      renderRouteTable(level);
+    }
+
+    function filterMuseum(cat, btn) {
+      const parent = btn ? btn.parentElement : null;
+      if (parent) {
+        parent.querySelectorAll(`.btn`).forEach(b => b.classList.remove(`is-active`));
+      }
+      if (btn) btn.classList.add(`is-active`);
+      renderMuseumCatalog(cat);
+    }
+
+    // Education network chart (Chart.js)
+    function initEducationChart() {
+      const canvas = document.getElementById(`education-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      new Chart(canvas.getContext(`2d`), {
+        type: `bar`,
+        data: {
+          labels: [
+            `1835 · Акмангіт`,
+            `1838 · Початок розширення`,
+            `Поч. 1840-х · Пік станиць`,
+            `1850-ті · Скорочення мережі`,
+            `1861 · Реформа в Аккермані`,
+            `1864–1866 · Миколаївка-Новор.`
+          ],
+          datasets: [{
+            label: `Кількість закладів`,
+            data: [1, 3, 8, 3, 5, 1],
+            backgroundColor: [
+              TOKENS.data1,
+              TOKENS.data1,
+              TOKENS.data3,
+              TOKENS.data4,
+              TOKENS.data2,
+              TOKENS.data1
+            ],
+            borderWidth: 0,
+            borderRadius: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          indexAxis: `y`,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: ctx => {
+                  const notes = [
+                    `1 школа (Акмангіт)`,
+                    `3 школи (Акмангіт, Волонтирівка, Старокозаче)`,
+                    `8 станичних шкіл (вкл. Михайлівку, Миколаївку, Фараонівку, Новотроїцьке)`,
+                    `3 школи (лишились у найбільших станицях)`,
+                    `5 закладів (1 трикласне військове + 4 парафіяльні в Аккермані)`,
+                    `1 військове училище (перенесене до центру війська, 34 учні)`
+                  ];
+                  return notes[ctx.dataIndex] || `${ctx.raw} закл.`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              max: 9,
+              ticks: {
+                stepSize: 1,
+                color: TOKENS.onSurfaceVariant,
+                font: { family: `IBM Plex Mono, monospace`, size: 11 }
+              },
+              grid: { color: TOKENS.outlineVariant }
+            },
+            y: {
+              ticks: {
+                color: TOKENS.onSurface,
+                font: { family: `IBM Plex Sans, sans-serif`, size: 12, weight: `600` }
+              },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    // Boot
+    document.addEventListener(`DOMContentLoaded`, () => {
+      renderLocationPills();
+      renderLocationCatalog();
+      renderInspector();
+      renderRouteTable(`all`);
+      renderMuseumCatalog(`all`);
+      initMap();
+      initEducationChart();
+    });
+  </script>
+</body>
+</html>
